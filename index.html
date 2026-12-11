@@ -1041,16 +1041,21 @@
       link.click();
     });
 
+    // Updated query: avoids composite index requirement by filtering reports < 3 in JS
     const approvedQuery = query(
       collection(db, 'posts'),
-      where('status', '==', 'approved'),
-      where('reports', '<', 3)
+      where('status', '==', 'approved')
     );
 
     onSnapshot(approvedQuery, (snapshot) => {
       const grid = document.getElementById('wallGrid');
       const posts = [];
-      snapshot.forEach(d => posts.push({ id: d.id, ...d.data() }));
+      snapshot.forEach(d => {
+        const data = d.data();
+        if ((data.reports || 0) < 3) {
+          posts.push({ id: d.id, ...data });
+        }
+      });
 
       if (posts.length === 0) {
         grid.innerHTML = `<p style="color:var(--ink-muted); font-size:0.9rem;">No approved posts yet. Submit your action and approve it from the Admin tab to see it live!</p>`;
