@@ -564,7 +564,7 @@
           </p>
 
           <div class="auth-bar">
-            <span id="userAuthStatus">Sign in with Google to submit an action (your email stays private).</span>
+            <span id="userAuthStatus">Optional: Sign in with Google (or submit directly as a guest).</span>
             <button type="button" class="btn btn-primary" id="userSignInBtn" style="padding:8px 14px; font-size:0.8rem;">Sign in with Google</button>
           </div>
 
@@ -800,7 +800,7 @@
           document.getElementById('adminQueue').innerHTML = `<p style="color:var(--danger); font-size:0.9rem;">Access denied. Only the designated club administrator can moderate submissions.</p>`;
         }
       } else {
-        userStatus.textContent = "Sign in with Google to submit an action (your email stays private).";
+        userStatus.textContent = "Optional: Sign in with Google (or submit directly as a guest).";
         userBtn.style.display = 'inline-flex';
         adminStatus.textContent = "Please sign in with the authorized Admin Google account.";
         adminInBtn.style.display = 'inline-flex';
@@ -974,27 +974,26 @@
     document.getElementById('badgeRole').addEventListener('change', renderSticker);
     renderSticker();
 
+    // Allows both signed-in users and guests to submit an action and unlock the sticker
     document.getElementById('actionForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser) {
-        showToast("Please sign in with Google first!");
-        return;
-      }
 
       const file = document.getElementById('photoInput').files[0];
       if (!file) return;
 
       const btn = document.getElementById('submitActionBtn');
       btn.disabled = true;
-      btn.textContent = "Stripping EXIF & Uploading...";
+      btn.textContent = "Stripping EXIF & Unlocking Sticker...";
 
       try {
-        const banSnap = await getDoc(doc(db, 'banned', currentUser.uid));
-        if (banSnap.exists()) {
-          showToast("Your account has been restricted by Admin.");
-          btn.disabled = false;
-          btn.textContent = "Strip EXIF, Submit for Approval & Unlock Sticker";
-          return;
+        if (currentUser) {
+          const banSnap = await getDoc(doc(db, 'banned', currentUser.uid));
+          if (banSnap.exists()) {
+            showToast("Your account has been restricted by Admin.");
+            btn.disabled = false;
+            btn.textContent = "Strip EXIF, Submit for Approval & Unlock Sticker";
+            return;
+          }
         }
 
         const cleanImg = await stripExifAndCompress(file);
@@ -1003,7 +1002,7 @@
         const desc = document.getElementById('actionDesc').value.trim();
 
         await addDoc(collection(db, 'posts'), {
-          uid: currentUser.uid,
+          uid: currentUser ? currentUser.uid : 'guest',
           name: name,
           role: role,
           action: desc,
@@ -1020,12 +1019,12 @@
         dlBtn.style.opacity = '1';
         dlBtn.textContent = 'Download Club Sticker PNG';
 
-        showToast("EXIF stripped! Sent to Admin for approval & Sticker unlocked.");
+        showToast("EXIF stripped! Sent for approval & Sticker unlocked.");
         document.getElementById('actionDesc').value = '';
         document.getElementById('photoInput').value = '';
       } catch (err) {
         console.error(err);
-        showToast("Upload failed. Ensure Firestore Rules are published.");
+        showToast("Upload failed. Check Firestore Rules for guest create.");
       } finally {
         btn.disabled = false;
         btn.textContent = "Strip EXIF, Submit for Approval & Unlock Sticker";
@@ -1041,7 +1040,7 @@
       link.click();
     });
 
-    // Updated query: avoids composite index requirement by filtering reports < 3 in JS
+    // Avoids composite index requirement by filtering reports < 3 in JS
     const approvedQuery = query(
       collection(db, 'posts'),
       where('status', '==', 'approved')
@@ -1080,7 +1079,7 @@
       `).join('');
     }, (err) => {
       console.error(err);
-      document.getElementById('wallGrid').innerHTML = `<p style="color:var(--danger); font-size:0.88rem;">Waiting for Firestore Rules to be published...</p>`;
+      document.getElementById('wallGrid').innerHTML = `<p style="color:var(--danger); font-size:0.88rem;">Unable to load posts. Please check Firestore read rules.</p>`;
     });
 
     window.reportPost = async function(id) {
