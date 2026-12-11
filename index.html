@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero Plastic Community-UoV | Green Action & Sticker Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #eef9f0;
+      --bg-grad-1: #dcfae3;
+      --bg-grad-2: #f6fdf8;
+      --neon-green: #66FF00;
+      --green-primary: #16a34a;
+      --green-light: #4ade80;
+      --green-soft: rgba(102, 255, 0, 0.24);
+      --ink-black: #0c1610;
+      --ink-muted: #3f5747;
+      --white: #ffffff;
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 20px 48px rgba(12, 22, 16, 0.08);
+      --danger: #dc2626;
+      --r-xl: 30px;
+      --r-lg: 22px;
+      --r-md: 16px;
+      --r-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink-black);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(102, 255, 0, 0.22), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(102, 255, 0, 0.2), transparent 46%),
+        linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 52%, var(--bg-base) 100%);
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      letter-spacing: 0.01em;
+    }
+
+    .tree-glass-shadow {
+      position: fixed;
+      right: -35px;
+      bottom: -15px;
+      width: 580px;
+      height: 680px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      filter: blur(4.5px) drop-shadow(0 0 24px rgba(102, 255, 0, 0.55));
+    }
+
+    .glass-orb {
+      position: fixed;
+      border-radius: var(--r-pill);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(102, 255, 0, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 0 18px rgba(102, 255, 0, 0.25);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 230px; height: 230px; top: 8%; left: -65px; }
+    .orb-2 { width: 155px; height: 155px; top: 54%; right: 5%; }
+
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      max-width: 1120px;
+      width: calc(100% - 28px);
+      margin: 14px auto 0;
+      padding: 12px 22px;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.015em;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--r-pill);
+      background: linear-gradient(135deg, var(--neon-green), var(--green-primary));
+      box-shadow: 0 0 0 4px var(--green-soft), 0 0 12px rgba(102, 255, 0, 0.65);
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-black);
+      padding: 8px 15px;
+      border-radius: var(--r-md);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.78); }
+
+    .nav-btn.active {
+      background: var(--ink-black);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(12, 22, 16, 0.18);
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      width: 100%;
+      margin: 28px auto 50px;
+      padding: 0 18px;
+      flex: 1;
+    }
+
+    .page { display: none; animation: fadeUp 0.35s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-xl);
+      padding: 30px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: var(--r-pill);
+      background: rgba(102, 255, 0, 0.24);
+      border: 1px solid rgba(22, 163, 74, 0.32);
+      color: #11421f;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Outfit', 'Poppins', sans-serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: 'Outfit', 'Poppins', sans-serif;
+      font-size: 1.48rem;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    p.lead {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      letter-spacing: 0.012em;
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      border: none;
+      border-radius: var(--r-md);
+      padding: 12px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--ink-black);
+      color: var(--white);
+      box-shadow: 0 10px 22px rgba(12, 22, 16, 0.18);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--ink-black);
+      border: 1px solid rgba(12, 22, 16, 0.12);
+    }
+
+    .btn-danger {
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      border-radius: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .feature-box {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--r-lg);
+      padding: 20px;
+    }
+
+    .feature-box h3 {
+      font-family: 'Outfit', 'Poppins', sans-serif;
+      font-size: 1.04rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-box p {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: var(--r-md);
+      border: 1px solid rgba(12, 22, 16, 0.14);
+      background: rgba(255, 255, 255, 0.84);
+      font-size: 0.9rem;
+      color: var(--ink-black);
+      outline: none;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--green-primary);
+      box-shadow: 0 0 0 3px rgba(102, 255, 0, 0.34);
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px dashed rgba(22, 163, 74, 0.55);
+      font-size: 0.84rem;
+    }
+
+    .privacy-notice {
+      background: rgba(102, 255, 0, 0.16);
+      border-left: 4px solid var(--green-primary);
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 0.81rem;
+      color: #11421f;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .sticker-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    canvas#stickerCanvas {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 0 18px 36px rgba(12, 22, 16, 0.14), 0 0 24px rgba(102, 255, 0, 0.28);
+      background: #ffffff;
+      display: block;
+    }
+
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .post-card {
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(12, 22, 16, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #dcfce7;
+    }
+
+    .post-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .post-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .post-user { font-weight: 700; color: var(--ink-black); }
+    .post-caption { font-size: 0.88rem; line-height: 1.55; color: var(--ink-black); flex: 1; }
+
+    .post-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(12, 22, 16, 0.08);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .admin-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      margin-bottom: 12px;
+    }
+
+    .admin-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .status-chip {
+      padding: 4px 11px;
+      border-radius: var(--r-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-approved { background: #dcfce7; color: #166534; }
+
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 18px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink-black);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: var(--r-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(12, 22, 16, 0.25);
+      z-index: 99;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="glass-orb orb-1"></div>
+  <div class="glass-orb orb-2"></div>
+
+  <svg class="tree-glass-shadow" viewBox="0 0 500 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="glassBranchGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#66FF00" stop-opacity="0.88"/>
+        <stop offset="55%" stop-color="#39d900" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="#66FF00" stop-opacity="0.25"/>
+      </linearGradient>
+    </defs>
+    <path d="M255 605 C252 510 258 430 245 350 C232 275 182 225 125 170" stroke="url(#glassBranchGrad)" stroke-width="22" stroke-linecap="round"/>
+    <path d="M268 605 C272 500 268 415 288 335 C308 258 358 212 415 155" stroke="url(#glassBranchGrad)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M242 365 C195 320 145 305 85 285" stroke="url(#glassBranchGrad)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M185 230 C165 175 155 125 140 75" stroke="url(#glassBranchGrad)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M150 192 C110 150 75 132 42 115" stroke="url(#glassBranchGrad)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M282 345 C330 300 382 282 442 260" stroke="url(#glassBranchGrad)" stroke-width="11" stroke-linecap="round"/>
+    <path d="M342 222 C362 165 375 118 392 70" stroke="url(#glassBranchGrad)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M256 260 C254 195 258 135 255 65" stroke="url(#glassBranchGrad)" stroke-width="11" stroke-linecap="round"/>
+    <ellipse cx="122" cy="166" rx="46" ry="20" transform="rotate(-32 122 166)" fill="url(#glassBranchGrad)"/>
+    <ellipse cx="418" cy="152" rx="48" ry="21" transform="rotate(30 418 152)" fill="url(#glassBranchGrad)"/>
+    <ellipse cx="82" cy="284" rx="42" ry="18" transform="rotate(-18 82 284)" fill="url(#glassBranchGrad)"/>
+    <ellipse cx="445" cy="258" rx="44" ry="18" transform="rotate(18 445 258)" fill="url(#glassBranchGrad)"/>
+    <ellipse cx="138" cy="74" rx="34" ry="15" transform="rotate(-55 138 74)" fill="url(#glassBranchGrad)"/>
+    <ellipse cx="255" cy="64" rx="36" ry="16" transform="rotate(-8 255 64)" fill="url(#glassBranchGrad)"/>
+    <ellipse cx="394" cy="70" rx="34" ry="15" transform="rotate(52 394 70)" fill="url(#glassBranchGrad)"/>
+  </svg>
+
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Zero Plastic Community-UoV</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="submit">Submit &amp; Sticker</button>
+      <button class="nav-btn" data-page="wall">Community Wall</button>
+      <button class="nav-btn" data-page="feedback">Feedback</button>
+      <button class="nav-btn" data-page="admin">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HOME PAGE -->
+    <section id="page-home" class="page active">
+      <div class="glass-card">
+        <div class="badge-pill">University of Vavuniya • Eco Action Initiative</div>
+        <h1>Small Plastic-Free Steps.<br>Real Campus Impact.</h1>
+        <p class="lead">
+          Share your plastic-reduction action, protect your personal privacy with automatic EXIF metadata stripping, and earn your official <strong>Zero Plastic Club</strong> digital badge.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-green" onclick="goTo('submit')">Upload Action &amp; Get Sticker</button>
+          <button class="btn btn-glass" onclick="goTo('wall')">Explore Community Wall</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature-box">
+            <h3>1. Privacy-First Uploads</h3>
+            <p>Every uploaded photo is re-encoded in your browser before upload to strip GPS location, camera model, and hidden EXIF data.</p>
+          </div>
+          <div class="feature-box">
+            <h3>2. Official Club Sticker</h3>
+            <p>Generate and download your custom Zero Plastic Club badge with your name in crisp PNG format.</p>
+          </div>
+          <div class="feature-box">
+            <h3>3. Safe Moderated Wall</h3>
+            <p>All submissions require Admin approval before appearing publicly, with community reporting that auto-hides flagged posts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SUBMIT & STICKER PAGE -->
+    <section id="page-submit" class="page">
+      <div class="grid-2">
+        <div class="glass-card">
+          <div class="badge-pill">Step 1 • Submit Action</div>
+          <h2>Share Your Green Action</h2>
+          <p class="lead" style="font-size:0.88rem; margin-bottom:14px;">
+            Your photo is automatically cleaned of EXIF metadata before saving to the cloud.
+          </p>
+
+          <div class="auth-bar">
+            <span id="userAuthStatus">Sign in with Google to submit an action (your email stays private).</span>
+            <button type="button" class="btn btn-primary" id="userSignInBtn" style="padding:8px 14px; font-size:0.8rem;">Sign in with Google</button>
+          </div>
+
+          <div class="privacy-notice">
+            <strong>Safety Rule:</strong> Do not upload photos showing sensitive personal IDs, private faces without consent, or home addresses.
+          </div>
+
+          <form id="actionForm">
+            <div class="form-group">
+              <label for="displayName">Display Name / Nickname (Shown on Sticker &amp; Wall)</label>
+              <input type="text" id="displayName" maxlength="35" placeholder="e.g., GreenWarrior_UoV" required />
+            </div>
+
+            <div class="form-group">
+              <label for="badgeRole">Community Role Tag</label>
+              <select id="badgeRole">
+                <option value="Club Member">Club Member</option>
+                <option value="Plastic-Free Champion">Plastic-Free Champion</option>
+                <option value="Reusable Bottle Hero">Reusable Bottle Hero</option>
+                <option value="Zero-Waste Student">Zero-Waste Student</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="actionDesc">What plastic-free action did you take?</label>
+              <textarea id="actionDesc" rows="3" maxlength="250" placeholder="e.g., Brought my stainless steel bottle and cloth bag to campus today!" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="photoInput">Upload Action Photo (JPG / PNG / WebP)</label>
+              <input type="file" id="photoInput" accept="image/*" required />
+            </div>
+
+            <button type="submit" class="btn btn-green" id="submitActionBtn" style="width:100%; justify-content:center;">
+              Strip EXIF, Submit for Approval &amp; Unlock Sticker
+            </button>
+          </form>
+        </div>
+
+        <div class="glass-card sticker-stage">
+          <div class="badge-pill">Step 2 • Zero Plastic Club Sticker</div>
+          <h2>Your Club Member Sticker</h2>
+          <p style="font-size:0.85rem; color:var(--ink-muted); max-width:340px;">
+            Your official Zero Plastic Club badge with your name inside the circle. Submit your action to unlock PNG download!
+          </p>
+          <canvas id="stickerCanvas" width="800" height="800"></canvas>
+          <button id="downloadStickerBtn" class="btn btn-primary" disabled style="opacity:0.55;">
+            Complete Submission to Download PNG
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMMUNITY WALL PAGE -->
+    <section id="page-wall" class="page">
+      <div class="glass-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div class="badge-pill">Verified Campus Actions</div>
+            <h2>Community Action Wall</h2>
+          </div>
+          <button class="btn btn-green" onclick="goTo('submit')">+ Add Your Action</button>
+        </div>
+        <p class="lead" style="font-size:0.88rem; margin-bottom:8px;">
+          Only admin-approved posts are visible here. Posts receiving <strong>3 community reports</strong> are automatically hidden for review.
+        </p>
+
+        <div id="wallGrid" class="wall-grid">
+          <p style="color:var(--ink-muted); font-size:0.9rem;">Loading community actions...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEEDBACK PAGE -->
+    <section id="page-feedback" class="page">
+      <div class="glass-card" style="max-width:660px; margin:0 auto;">
+        <div class="badge-pill">Improve Our Initiative</div>
+        <h2>Send Club Feedback</h2>
+        <p class="lead" style="font-size:0.88rem;">
+          Have ideas for plastic-free campaigns at the University of Vavuniya or improvements for this platform? Let us know!
+        </p>
+
+        <form id="feedbackForm">
+          <div class="form-group">
+            <label for="fbName">Your Name (Optional)</label>
+            <input type="text" id="fbName" maxlength="40" placeholder="Anonymous Student" />
+          </div>
+          <div class="form-group">
+            <label for="fbCategory">Topic</label>
+            <select id="fbCategory">
+              <option value="Campaign Idea">Campus Campaign Idea</option>
+              <option value="Website Suggestion">Website / Sticker Suggestion</option>
+              <option value="Safety / Privacy">Safety or Privacy Concern</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fbMessage">Message</label>
+            <textarea id="fbMessage" rows="4" maxlength="800" required placeholder="Write your suggestion here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. ADMIN PANEL PAGE -->
+    <section id="page-admin" class="page">
+      <div class="glass-card">
+        <div class="badge-pill">Protected Moderation Queue</div>
+        <h2>Admin Panel</h2>
+        <p class="lead" style="font-size:0.88rem; margin-bottom:14px;">
+          Restricted to authorized Zero Plastic Community-UoV Administrator account only.
+        </p>
+
+        <div class="auth-bar">
+          <span id="adminAuthStatus">Please sign in with the authorized Admin Google account.</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="adminSignInBtn" style="padding:8px 14px; font-size:0.8rem;">Admin Sign in with Google</button>
+            <button type="button" class="btn btn-glass" id="adminSignOutBtn" style="padding:8px 14px; font-size:0.8rem; display:none;">Sign Out</button>
+          </div>
+        </div>
+
+        <div id="adminQueue" style="margin-top:16px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Zero Plastic Community-UoV. All rights reserved.
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, getDoc, doc, updateDoc, deleteDoc, setDoc,
+      query, where, onSnapshot, serverTimestamp, arrayUnion, increment
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAMBa8kX30C1W89tz3XOTXWzTAgsfDCjVA",
+      authDomain: "zeroplasticuov.firebaseapp.com",
+      projectId: "zeroplasticuov",
+      storageBucket: "zeroplasticuov.firebasestorage.app",
+      messagingSenderId: "364340201754",
+      appId: "1:364340201754:web:4f421c736454a0479d04a3",
+      measurementId: "G-PZMZD9Z9H0"
+    };
+
+    const ADMIN_EMAIL = "rasinthamadhusanka321@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let stickerUnlocked = false;
+    let adminUnsub = null;
+    let badgeImageObj = null;
+
+    // Loads badge.jpg directly from the same folder / GitHub repository
+    const bi = new Image();
+    bi.onload = () => {
+      badgeImageObj = bi;
+      renderSticker();
+    };
+    bi.src = "./badge.jpg";
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3400);
+    }
+
+    window.goTo = function(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelector(`.nav-btn[data-page="${pageId}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => goTo(btn.dataset.page));
+    });
+
+    async function handleGoogleLogin() {
+      try {
+        await signInWithPopup(auth, provider);
+        showToast("Signed in with Google!");
+      } catch (err) {
+        console.error(err);
+        showToast("Sign-in cancelled or domain not authorized yet.");
+      }
+    }
+
+    document.getElementById('userSignInBtn').addEventListener('click', handleGoogleLogin);
+    document.getElementById('adminSignInBtn').addEventListener('click', handleGoogleLogin);
+    document.getElementById('adminSignOutBtn').addEventListener('click', async () => {
+      await signOut(auth);
+      showToast("Signed out.");
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const userStatus = document.getElementById('userAuthStatus');
+      const userBtn = document.getElementById('userSignInBtn');
+      const adminStatus = document.getElementById('adminAuthStatus');
+      const adminInBtn = document.getElementById('adminSignInBtn');
+      const adminOutBtn = document.getElementById('adminSignOutBtn');
+
+      if (user) {
+        userStatus.innerHTML = `Signed in as <strong>${escapeHtml(user.displayName || 'Eco Member')}</strong> (Email hidden publicly)`;
+        userBtn.style.display = 'none';
+        if (!document.getElementById('displayName').value && user.displayName) {
+          document.getElementById('displayName').value = user.displayName.slice(0, 24);
+          renderSticker();
+        }
+
+        if (user.email === ADMIN_EMAIL) {
+          adminStatus.innerHTML = `Verified Admin: <strong>${user.email}</strong>`;
+          adminInBtn.style.display = 'none';
+          adminOutBtn.style.display = 'inline-flex';
+          startAdminListener();
+        } else {
+          adminStatus.innerHTML = `Signed in as <strong>${user.email}</strong> — Not authorized as Admin.`;
+          adminInBtn.style.display = 'none';
+          adminOutBtn.style.display = 'inline-flex';
+          stopAdminListener();
+          document.getElementById('adminQueue').innerHTML = `<p style="color:var(--danger); font-size:0.9rem;">Access denied. Only the designated club administrator can moderate submissions.</p>`;
+        }
+      } else {
+        userStatus.textContent = "Sign in with Google to submit an action (your email stays private).";
+        userBtn.style.display = 'inline-flex';
+        adminStatus.textContent = "Please sign in with the authorized Admin Google account.";
+        adminInBtn.style.display = 'inline-flex';
+        adminOutBtn.style.display = 'none';
+        stopAdminListener();
+        document.getElementById('adminQueue').innerHTML = "";
+      }
+    });
+
+    function stripExifAndCompress(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 820;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+              else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function drawCurvedText(ctx, text, cx, cy, radius, startAngle, endAngle) {
+      const chars = Array.from(text);
+      if (chars.length === 0) return;
+      const step = (endAngle - startAngle) / Math.max(chars.length - 1, 1);
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      chars.forEach((ch, idx) => {
+        const angle = startAngle + idx * step;
+        ctx.save();
+        ctx.translate(cx + radius * Math.cos(angle), cy + radius * Math.sin(angle));
+        ctx.rotate(angle + Math.PI / 2);
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    const canvas = document.getElementById('stickerCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function renderSticker() {
+      const rawName = (document.getElementById('displayName').value || 'Eco Member').trim();
+      const name = rawName.length > 18 ? rawName.slice(0, 18) + '…' : rawName;
+      const cx = 400, cy = 400, outerR = 384;
+
+      ctx.clearRect(0, 0, 800, 800);
+      ctx.save();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.clip();
+
+      if (badgeImageObj) {
+        ctx.drawImage(badgeImageObj, 8, 8, 784, 784);
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 800, 800);
+
+        ctx.lineWidth = 22;
+        ctx.strokeStyle = '#15803d';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 368, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#166534';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 344, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#113a1e';
+        ctx.font = '800 42px Outfit, Poppins, sans-serif';
+        drawCurvedText(ctx, 'Zero Plastic Club', cx, cy, 304, -Math.PI * 0.72, -Math.PI * 0.28);
+
+        ctx.fillStyle = '#14532d';
+        ctx.font = '600 21px Poppins, sans-serif';
+        drawCurvedText(ctx, 'Less Plastic... Greener Planet...', cx, cy, 256, -Math.PI * 0.69, -Math.PI * 0.31);
+
+        const globeGrad = ctx.createRadialGradient(372, 342, 18, 400, 372, 130);
+        globeGrad.addColorStop(0, '#4ade80');
+        globeGrad.addColorStop(1, '#15803d');
+        ctx.beginPath();
+        ctx.arc(cx, 372, 122, 0, Math.PI * 2);
+        ctx.fillStyle = globeGrad;
+        ctx.fill();
+
+        ctx.fillStyle = '#dcfce7';
+        ctx.beginPath();
+        ctx.ellipse(362, 344, 38, 22, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(435, 390, 44, 26, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#16a34a';
+        ctx.beginPath();
+        ctx.ellipse(222, 398, 56, 20, -0.45, 0, Math.PI * 2);
+        ctx.ellipse(578, 398, 56, 20, 0.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(cx, 372);
+        ctx.fillStyle = '#bae6fd';
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(-24, -44, 48, 92, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#0369a1';
+        ctx.fillRect(-14, -58, 28, 16);
+
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.arc(0, 0, 62, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-44, -44);
+        ctx.lineTo(44, 44);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#0f3d1e';
+        ctx.beginPath();
+        ctx.roundRect(155, 466, 490, 74, 24);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 34px Outfit, Poppins, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('CLUB MEMBER', cx, 514);
+
+        ctx.fillStyle = '#113a1e';
+        ctx.font = 'italic 700 24px Poppins, sans-serif';
+        ctx.fillText('Together for', cx, 578);
+        ctx.fillText('a Plastic-Free World', cx, 608);
+      }
+
+      // Personalized Member Name Pill cleanly centered inside lower circle
+      ctx.fillStyle = 'rgba(12, 22, 16, 0.9)';
+      ctx.beginPath();
+      ctx.roundRect(245, 682, 310, 42, 21);
+      ctx.fill();
+
+      ctx.fillStyle = '#66FF00';
+      ctx.font = '700 19px Poppins, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(name, cx, 703);
+
+      ctx.restore();
+    }
+
+    document.getElementById('displayName').addEventListener('input', renderSticker);
+    document.getElementById('badgeRole').addEventListener('change', renderSticker);
+    renderSticker();
+
+    document.getElementById('actionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast("Please sign in with Google first!");
+        return;
+      }
+
+      const file = document.getElementById('photoInput').files[0];
+      if (!file) return;
+
+      const btn = document.getElementById('submitActionBtn');
+      btn.disabled = true;
+      btn.textContent = "Stripping EXIF & Uploading...";
+
+      try {
+        const banSnap = await getDoc(doc(db, 'banned', currentUser.uid));
+        if (banSnap.exists()) {
+          showToast("Your account has been restricted by Admin.");
+          btn.disabled = false;
+          btn.textContent = "Strip EXIF, Submit for Approval & Unlock Sticker";
+          return;
+        }
+
+        const cleanImg = await stripExifAndCompress(file);
+        const name = document.getElementById('displayName').value.trim();
+        const role = document.getElementById('badgeRole').value;
+        const desc = document.getElementById('actionDesc').value.trim();
+
+        await addDoc(collection(db, 'posts'), {
+          uid: currentUser.uid,
+          name: name,
+          role: role,
+          action: desc,
+          image: cleanImg,
+          status: 'pending',
+          reports: 0,
+          reportedBy: [],
+          createdAt: serverTimestamp()
+        });
+
+        stickerUnlocked = true;
+        const dlBtn = document.getElementById('downloadStickerBtn');
+        dlBtn.disabled = false;
+        dlBtn.style.opacity = '1';
+        dlBtn.textContent = 'Download Club Sticker PNG';
+
+        showToast("EXIF stripped! Sent to Admin for approval & Sticker unlocked.");
+        document.getElementById('actionDesc').value = '';
+        document.getElementById('photoInput').value = '';
+      } catch (err) {
+        console.error(err);
+        showToast("Upload failed. Ensure Firestore Rules are published.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Strip EXIF, Submit for Approval & Unlock Sticker";
+      }
+    });
+
+    document.getElementById('downloadStickerBtn').addEventListener('click', () => {
+      if (!stickerUnlocked) return;
+      renderSticker();
+      const link = document.createElement('a');
+      link.download = 'ZeroPlasticClub-Sticker.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    const approvedQuery = query(
+      collection(db, 'posts'),
+      where('status', '==', 'approved'),
+      where('reports', '<', 3)
+    );
+
+    onSnapshot(approvedQuery, (snapshot) => {
+      const grid = document.getElementById('wallGrid');
+      const posts = [];
+      snapshot.forEach(d => posts.push({ id: d.id, ...d.data() }));
+
+      if (posts.length === 0) {
+        grid.innerHTML = `<p style="color:var(--ink-muted); font-size:0.9rem;">No approved posts yet. Submit your action and approve it from the Admin tab to see it live!</p>`;
+        return;
+      }
+
+      grid.innerHTML = posts.map(p => `
+        <article class="post-card">
+          <img src="${p.image}" alt="Plastic-free action by ${escapeHtml(p.name)}" loading="lazy" />
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-user">${escapeHtml(p.name)}</span>
+              <span>${escapeHtml(p.role)}</span>
+            </div>
+            <p class="post-caption">${escapeHtml(p.action)}</p>
+            <div class="post-footer">
+              <span>EXIF Stripped • Verified</span>
+              <button class="btn-danger" onclick="reportPost('${p.id}')">Report (${p.reports || 0}/3)</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }, (err) => {
+      console.error(err);
+      document.getElementById('wallGrid').innerHTML = `<p style="color:var(--danger); font-size:0.88rem;">Waiting for Firestore Rules to be published...</p>`;
+    });
+
+    window.reportPost = async function(id) {
+      if (!currentUser) {
+        showToast("Please sign in with Google to report a post.");
+        return;
+      }
+      try {
+        await updateDoc(doc(db, 'posts', id), {
+          reports: increment(1),
+          reportedBy: arrayUnion(currentUser.uid)
+        });
+        showToast("Post reported. Auto-hides at 3 reports.");
+      } catch (err) {
+        console.error(err);
+        showToast("You already reported this post or an error occurred.");
+      }
+    };
+
+    function startAdminListener() {
+      if (adminUnsub) return;
+      adminUnsub = onSnapshot(collection(db, 'posts'), (snapshot) => {
+        const q = document.getElementById('adminQueue');
+        const all = [];
+        snapshot.forEach(d => all.push({ id: d.id, ...d.data() }));
+
+        if (all.length === 0) {
+          q.innerHTML = `<p style="color:var(--ink-muted); font-size:0.9rem;">No submissions in queue yet.</p>`;
+          return;
+        }
+
+        q.innerHTML = all.map(p => `
+          <div class="admin-row">
+            <div style="display:flex; align-items:center; gap:14px; flex:1; min-width:240px;">
+              <img class="admin-thumb" src="${p.image}" alt="" />
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                  <strong>${escapeHtml(p.name)}</strong>
+                  <span class="status-chip ${p.status === 'approved' ? 'status-approved' : 'status-pending'}">${p.status}</span>
+                </div>
+                <p style="font-size:0.84rem; color:var(--ink-muted);">${escapeHtml(p.action)}</p>
+                <small style="color:var(--ink-muted);">Reports: ${p.reports || 0}</small>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-green" style="padding:8px 14px; font-size:0.8rem;" onclick="approvePost('${p.id}')">Approve</button>
+              <button class="btn btn-danger" onclick="rejectPost('${p.id}')">Reject / Delete</button>
+              <button class="btn btn-glass" style="padding:8px 12px; font-size:0.8rem;" onclick="banUser('${p.uid}', '${escapeHtml(p.name)}')">Ban User</button>
+            </div>
+          </div>
+        `).join('');
+      });
+    }
+
+    function stopAdminListener() {
+      if (adminUnsub) {
+        adminUnsub();
+        adminUnsub = null;
+      }
+    }
+
+    window.approvePost = async function(id) {
+      await updateDoc(doc(db, 'posts', id), { status: 'approved', reports: 0, reportedBy: [] });
+      showToast("Post approved & live on Community Wall!");
+    };
+
+    window.rejectPost = async function(id) {
+      await deleteDoc(doc(db, 'posts', id));
+      showToast("Post deleted.");
+    };
+
+    window.banUser = async function(uid, name) {
+      if (!uid) return;
+      await setDoc(doc(db, 'banned', uid), { name: name, bannedAt: serverTimestamp() });
+      showToast(`Banned user ${name}.`);
+    };
+
+    document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await addDoc(collection(db, 'feedback'), {
+          name: document.getElementById('fbName').value.trim() || 'Anonymous',
+          category: document.getElementById('fbCategory').value,
+          message: document.getElementById('fbMessage').value.trim(),
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        showToast("Thank you! Your feedback was saved securely.");
+      } catch (err) {
+        console.error(err);
+        showToast("Could not send feedback. Check Firestore Rules.");
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
